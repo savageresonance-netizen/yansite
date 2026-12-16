@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ArticleCard, ProductGrid } from './components';
 
 function BrowserControls({ query, setQuery, categories, category, setCategory }) {
@@ -85,7 +86,7 @@ export function BlogBrowser({ articles, categories }) {
   const featured = articles[0];
   return <>
     <BrowserControls query={query} setQuery={value => { setQuery(value); setAllShown(false); }} categories={categories} category={category} setCategory={value => { setCategory(value); setAllShown(false); }} />
-    {category === 'Все' && !query && <article className="article-card feature-article"><a href={'/article/'+featured.slug} className="article-art" aria-label={featured.title}/><div className="article-content"><div className="feature-meta"><span>Главный разбор | Биохакинг</span><span>▣ &nbsp;15 сентября</span><span>◷ &nbsp;{featured.time}</span></div><h2>{featured.title}</h2><p>{featured.text}</p><a className="text-link" href={'/article/'+featured.slug}>Читать статью →</a></div></article>}
+    {featured && category === 'Все' && !query && <article className="article-card feature-article"><a href={'/article/'+featured.slug} className="article-art" aria-label={featured.title}>{featured.coverImage && <Image src={featured.coverImage} alt="" fill sizes="(max-width:700px) 100vw, 40vw" />}</a><div className="article-content"><div className="feature-meta"><span>Из статьи | {featured.category}</span><span>◷ &nbsp;{featured.time}</span></div><h2>{featured.title}</h2><p>{featured.text}</p><a className="text-link" href={'/article/'+featured.slug}>Читать статью →</a></div></article>}
     <h2 className="all-articles-heading">Все статьи</h2>
     <div className="articles">{filtered.slice(0, visibleCount).map(article => <ArticleCard key={article.slug} article={article} reference />)}</div>
     {!filtered.length && <p className="empty-state">По вашему запросу ничего не найдено.</p>}

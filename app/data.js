@@ -1,46 +1,38 @@
-const rows = [
-['Биохакинг','PDF · Гайд','Инструкция по восстановлению нервной системы и сна','2 900 ₽','nervnaya-sistema-i-son'],
-['Психология','PDF · Практикум','Как перестать переживать и начать жить?','2 500 ₽','perestat-perezhivat'],
-['Биохакинг','PDF · Методичка','Методичка по восстановлению сна','1 900 ₽','vosstanovlenie-sna'],
-['Здоровье','PDF · Гайд','Основы биохакинга: молодость и энергия','2 900 ₽','osnovy-biohakinga'],
-['Психология','PDF · Практикум','Опора на себя: практики на каждый день','2 500 ₽','opora-na-sebya'],
-['Биохакинг','PDF · Руководство','Микронутриенты и энергия организма','2 200 ₽','mikronutrienty'],
-['Психология','PDF · Гайд','Как выстраивать гармоничные отношения','1 900 ₽','garmonichnye-otnosheniya'],
-['Здоровье','PDF · Чек-лист','Здоровые привычки для качественного сна','990 ₽','zdorovye-privychki-sna'],
-['Биохакинг','PDF · Гайд','Питание для ясного ума и бодрости','2 400 ₽','pitanie-i-bodrost'],
-['Здоровье','PDF · Гайд','Стресс и восстановление организма','2 400 ₽','stress-i-vosstanovlenie'],
-['Психология','PDF · Методичка','Психология полезных привычек','1 700 ₽','psihologiya-privychek'],
-['Нутрициология','PDF · Гайд','Основы грамотного рациона','1 900 ₽','nutriciologiya-baza'],
-['Психология','PDF · Практикум','Эмоциональный интеллект в повседневной жизни','2 200 ₽','emocionalnyy-intellekt'],
-['Здоровье','PDF · Гайд','Ритмы организма и ежедневный режим','1 600 ₽','ritmy-organizma'],
-['Психология','PDF · Рабочая тетрадь','Практики самопознания','2 100 ₽','praktiki-samopoznaniya'],
-['Здоровье','PDF · Гайд','Образ жизни и естественная поддержка здоровья','2 300 ₽','podderzhka-immuniteta'],
-['Биохакинг','PDF · Руководство','Нейробиология стресса простым языком','2 600 ₽','nejrobiologiya-stressa'],
-['Психология','PDF · Практикум','Личные границы и бережное общение','2 000 ₽','lichnye-granicy'],
-['Здоровье','PDF · Методичка','Энергия и физическая активность','1 800 ₽','energiya-i-aktivnost'],
-['Биохакинг','PDF · Гайд','Разумный биохакинг: с чего начать','2 100 ₽','razumnyy-biohaking'],
-['Психология','PDF · Гайд','Как лучше понимать и проживать тревогу','2 300 ₽','upravlenie-trevogoy'],
-['Нутрициология','PDF · Руководство','Питание и микроэлементы: обзор','2 500 ₽','pitanie-mikroelementy'],
-['Здоровье','PDF · Практикум','Практики восстановления ресурса','1 900 ₽','vosstanovlenie-resursa'],
-['Психология','PDF · Гайд','Мышление и повседневные привычки','2 000 ₽','myshlenie-i-privychki'],
-['Биохакинг','PDF · Гайд','Научный подход к здоровому долголетию','2 900 ₽','zdorovoe-dolgoletie'],
-['Психология','PDF · Практикум','Гармония и взаимопонимание в семье','2 200 ₽','semeynaya-psihologiya'],
-['Здоровье','PDF · Чек-лист','Вечерний режим: памятка для сна','790 ₽','napitki-i-son'],
-['Нутрициология','PDF · Гайд','Питание и когнитивное здоровье','2 400 ₽','osnovy-neyronutriciologii'],
-['Психология','PDF · Методичка','Мотивация и переход к действию','1 700 ₽','motivation-i-deystvie'],
-['Здоровье','PDF · Гайд','Баланс нагрузки и отдыха','1 900 ₽','balans-nagruzki'],
-['Психология','PDF · Рабочая тетрадь','Самоподдержка в сложные периоды','2 100 ₽','samopodderzhka'],
-['Биохакинг','PDF · Руководство','Привычки для поддержки здоровья мозга','2 500 ₽','zdorove-mozga'],
-['Биохакинг','PDF · Гайд','Привычки для энергии и ясности ума','2 300 ₽','energiya-i-yasnost'],
-];
-export const products = rows.map((row, index) => ({ category: row[0], type: row[1], title: row[2], price: row[3], slug: row[4], description: index === 0 ? 'Практический материал о механизмах стресса и шагах, которые помогут разобраться в причинах снижения энергии и нарушений сна.' : 'Авторский материал по теме «' + row[2] + '». Практические знания и понятная структура для самостоятельного изучения.', pages: index === 0 ? 84 : 42 + index * 2, oldPrice: index === 0 ? '3 500 ₽' : null }));
-const productImages = ['/images/site/product-book.jpg'];
-products.forEach((product, index) => { product.image = productImages[index % productImages.length]; });
-export const articles = [
-{ slug:'nadpochechniki-i-stress',category:'Биохакинг',time:'12 минут чтения',title:'Как восстановить работу надпочечников при хроническом стрессе: подробный разбор',text:'Разбираем, как хронический стресс влияет на организм, какие механизмы лежат в основе изменений и что помогает поддержать восстановление.' },
-{ slug:'trevoga-bez-illyuziy',category:'Психология',time:'7 минут чтения',title:'Как справиться с тревогой без таблеток и иллюзий',text:'Тревога — не враг, а сигнал. Что происходит в теле и голове и как внимательнее относиться к своему состоянию.' },
-{ slug:'son-i-energiya',category:'Здоровье',time:'5 минут чтения',title:'Как улучшить сон и восстановить энергию',text:'Качественный сон — основа здоровья и продуктивности. Какие привычки помогают быстрее засыпать.' },
-{ slug:'neyrobiologiya-privychek',category:'Нейробиология',time:'9 минут чтения',title:'Почему привычки формируются и как менять поведение',text:'Понятно о нейронных связях и небольших шагах, которые помогают закрепить новый способ действия.' },
-{ slug:'ustalost-i-organizm',category:'Разборы кейсов',time:'8 минут чтения',title:'Когда усталость становится сигналом организма',text:'Какие стороны образа жизни и самочувствия важно учитывать при постоянном снижении энергии.' },
-{ slug:'vnutrennyaya-opora',category:'Психология',time:'6 минут чтения',title:'Внутренняя опора: с чего начать знакомство с собой',text:'Наблюдение за чувствами помогает понимать потребности и выбирать подходящие решения.' },
-];
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import seededProducts from './imported-products.json';
+import seededArticles from './imported-articles.json';
+
+const storeDirectory = process.env.CONTENT_DATA_DIR || path.join(process.cwd(), '.content-data');
+const storeFile = path.join(storeDirectory, 'content.json');
+let writeQueue = Promise.resolve();
+
+export async function getContent() {
+  try {
+    return JSON.parse(await readFile(storeFile, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return { products: seededProducts, articles: seededArticles };
+  }
+}
+
+export async function getProducts() {
+  const { products } = await getContent();
+  return products.filter(item => item.published !== false);
+}
+
+export async function getArticles() {
+  const { articles } = await getContent();
+  return articles.filter(item => item.published !== false);
+}
+
+export async function saveContent(content) {
+  const write = writeQueue.then(async () => {
+    await mkdir(storeDirectory, { recursive: true });
+    const temporaryFile = `${storeFile}.${process.pid}.tmp`;
+    await writeFile(temporaryFile, JSON.stringify(content, null, 2), 'utf8');
+    await rename(temporaryFile, storeFile);
+  });
+  writeQueue = write.catch(() => {});
+  return write;
+}

@@ -11,8 +11,8 @@ export function SectionHeading({ eyebrow, title, href, link = 'Все матер
 export function ProductCard({ product }) {
   const href = '/product/' + product.slug;
   return <article className="product" data-category={product.category}>
-    <Link href={href} className="product-art" aria-label={product.title} />
-    <div className="product-meta">PDF | Гайд</div><h3>{product.title}</h3>
+    <Link href={href} className="product-art" aria-label={product.title}>{product.coverImage && <Image src={product.coverImage} alt={'Обложка «' + product.title + '»'} fill sizes="(max-width:700px) 50vw, 25vw" />}</Link>
+    <div className="product-meta">{product.category} | PDF</div><h3>{product.title}</h3>
     <div className="product-bottom"><span>{product.price}</span></div>
     <div className="product-actions"><Link className="btn" href={href}>Купить</Link><Link className="text-link" href={href}>Подробнее</Link></div>
   </article>;
@@ -23,7 +23,7 @@ export function ProductGrid({ products, className = 'product-grid' }) {
 export function ArticleCard({ article, reference = false }) {
   const href = '/article/' + article.slug;
   return <article className="article-card" data-category={article.category}>
-    <Link href={href} className="article-art" aria-label={article.title}>{reference && <span className="article-time">◷ &nbsp;{article.time.replace('минут чтения', 'мин').replace('минуты чтения', 'мин')}</span>}</Link>
+    <Link href={href} className="article-art" aria-label={article.title}>{article.coverImage && <Image src={article.coverImage} alt="" fill sizes="(max-width:700px) 100vw, 33vw" />}{reference && <span className="article-time">◷ &nbsp;{article.time.replace('минут чтения', 'мин').replace('минуты чтения', 'мин')}</span>}</Link>
     <div className="article-content">{!reference && <div className="article-meta">{article.category} · {article.time}</div>}<h3><Link href={href}>{article.title}</Link></h3><p>{article.text}</p><Link className="text-link" href={href}>Читать статью {reference && '→'}</Link></div>
   </article>;
 }
